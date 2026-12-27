@@ -59,9 +59,9 @@
         <path fill="currentColor" d="M2 2h3v3h4v3h6V5h4V2h3v4h-4v3h-4v3h-4V9H6V6H2z"/>
       </svg>
     </button>
-    <div id="hint" hidden><button class="frame" id="visit"><kbd>E</kbd> Potion shop</button></div>
+    <div id="hint" hidden><button class="frame" id="visit"><kbd>E</kbd> <span>Enter home</span></button></div>
     <button class="frame" id="action" hidden><kbd>E</kbd><span></span></button>
-    <p id="note" class="frame" role="status" hidden></p>
+    <p id="rift-message" class="frame" role="status" hidden>Gigi • I’ll need to learn Rift Walking to get through here.</p>\n    <p id="note" class="frame" role="status" hidden></p>
     <p id="level-up" class="frame" role="status" hidden></p>
     <footer class="frame">
       <div class="slot">
@@ -127,7 +127,7 @@
             <svg><use href="#potion"/></svg>
             <div><strong>Healing potion</strong><p id="healing"></p></div>
           </div>
-          <button class="frame primary" id="buy">Buy for 5 <svg><use href="#coin"/></svg></button>
+          <button class="frame primary" id="buy">Brew for <span id="price"></span> <svg><use href="#coin"/></svg></button>
           <p id="stock" role="status"></p>
         </div>
         <div id="help" hidden>
@@ -138,7 +138,7 @@
           <p>Move with WASD, arrow keys, or tap the ground.</p>
           <p>Tap the gold arrow or walk along the path to travel.</p>
           <p>Space casts your spell. Q drinks your potion. Switch with 1 or 2, or tap the arrows on the bar.</p>
-          <p>Tap to interact or press E nearby. Cast magic to see what’s hidden.</p>
+          <p>Darkning fires at nearby raptors. Cast freely to see what’s hidden. Tap or press E to interact.</p>
         </div>
         <p id="message" hidden></p>
         <button id="resume" class="frame">Resume</button>
