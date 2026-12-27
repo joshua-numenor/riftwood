@@ -167,11 +167,6 @@ class Clearing extends Phaser.Scene {
     this.ambient.clear()
     this.shadows.draw(area, this.gigi, 0, this.story)
     this.refresh()
-    const hello = home && greeting(this.story)
-    if (hello) this.talk(hello.lines, () => {
-      this.story.visit = hello.visit
-      this.save()
-    })
   }
 
   private refresh() {
@@ -216,7 +211,8 @@ class Clearing extends Phaser.Scene {
       this.story.potion = alternate ? 'longshadow' : undefined
     }
     this.cancelTarget()
-    this.keys.clear()
+    // Keep held movement keys while swapping in combat. A held cast must not call Moth.
+    this.keys.delete('Space')
     this.refreshSlots()
     this.save()
     if (this.menu) this.show()
@@ -277,7 +273,10 @@ class Clearing extends Phaser.Scene {
   }
 
   private get nearShop() { return this.stats.area === 'glade' && distance(this.gigi, door) < 148 }
-  private get byCounter() { return this.stats.area === 'home' && distance(this.gigi, counter) < 188 }
+  private get byCounter() {
+    // Walking closer to the bench should never take Gigi out of interaction range.
+    return this.stats.area === 'home' && Math.abs(this.gigi.x - counter.x) < 188 && this.gigi.y < 675
+  }
   private get atRift() { return this.stats.area === 'glade' && distance(this.gigi, rift) < 80 }
 
   private lockControls(locked: boolean) {
@@ -420,6 +419,13 @@ class Clearing extends Phaser.Scene {
       return
     }
     const [speaker, words] = line
+    const box = ui('conversation')
+    if (box.classList.contains('at-home')) {
+      const speaking = speaker === 'Gigi'
+      box.classList.toggle('reply', speaking)
+      box.style.setProperty('--speaker-x', (speaking ? this.gigi.x : counter.x) / width * 100 + '%')
+      box.style.setProperty('--speaker-y', (speaking ? this.gigi.y - 66 : 248) / height * 100 + '%')
+    }
     ui('speaker').hidden = !speaker
     ui('speaker').textContent = speaker
     ui('speaker-art').classList.toggle('gigi', speaker === 'Gigi')
@@ -491,8 +497,14 @@ class Clearing extends Phaser.Scene {
   private interact() {
     if (this.sequence) return
     if (this.stats.area === 'home') {
-      if (this.byCounter) this.show('shop')
-      else this.target = { ...counter, interact: true }
+      if (!this.byCounter) return
+      const hello = greeting(this.story)
+      if (!hello) return this.show('shop')
+      this.talk(hello.lines, () => {
+        this.story.visit = hello.visit
+        this.save()
+        this.show('shop')
+      })
       return
     }
     if (this.atBus) {
@@ -538,15 +550,40 @@ class Clearing extends Phaser.Scene {
     this.refresh()
   }
 
+  private navigateMenu(event: KeyboardEvent) {
+    const key = event.code
+    if (key === 'KeyE' && this.menu === 'shop') {
+      if (ui('brew').hidden) this.show()
+      else this.brew()
+      return
+    }
+    const back = key === 'ArrowLeft' || key === 'ArrowUp' || (key === 'Tab' && event.shiftKey)
+    if (back || key === 'ArrowRight' || key === 'ArrowDown' || key === 'Tab') {
+      event.preventDefault()
+      const choices = Array.from(ui('overlay').querySelectorAll<HTMLButtonElement>('button:enabled'))
+        .filter(button => button.getClientRects().length)
+      const index = choices.findIndex(button => button === document.activeElement)
+      const next = (index + (back ? -1 : 1) + choices.length) % choices.length
+      choices[next]?.focus()
+    } else if (key === 'Space' || key === 'Enter' || key === 'NumpadEnter') {
+      event.preventDefault()
+      const active = document.activeElement
+      if (active instanceof HTMLButtonElement && ui('overlay').contains(active)) active.click()
+    }
+  }
+
   private bindControls() {
     window.addEventListener('keydown', event => {
       if (event.metaKey || event.ctrlKey || event.altKey) return
       const key = event.code
       if (key.startsWith('Arrow') || key === 'Space') event.preventDefault()
-      if (event.repeat) return
+      if (event.repeat) {
+        if (key === 'Enter' || key === 'NumpadEnter' || key === 'Tab') event.preventDefault()
+        return
+      }
       audio.unlock()
       if (!ui('conversation').hidden) {
-        if (key === 'KeyE' || key === 'Space' || key === 'Enter' || key === 'Escape') {
+        if (key === 'KeyE' || key === 'Space' || key === 'Enter' || key === 'NumpadEnter' || key === 'Escape') {
           event.preventDefault()
           this.nextLine()
         }
@@ -560,17 +597,16 @@ class Clearing extends Phaser.Scene {
         this.show(this.menu ? undefined : 'skills')
         return
       }
-      if (this.menu) {
-        if (key === 'KeyE' && this.menu === 'shop') {
-          if (ui('brew').hidden) this.show()
-          else this.brew()
-        }
-        return
+      if (!this.menu && key === 'KeyM') return ui('sound').click()
+      if (!this.sequence) {
+        if ((!this.menu || this.menu === 'spell') && (key === 'Digit1' || key === 'Numpad1'))
+          return this.equip('spell', !this.story.spell)
+        if ((!this.menu || this.menu === 'potion') && (key === 'Digit2' || key === 'Numpad2'))
+          return this.equip('potion', !this.story.potion)
       }
+      if (this.menu) return this.navigateMenu(event)
       if (this.sequence) return
       this.keys.add(key)
-      if (key === 'Digit1') this.equip('spell', !this.story.spell)
-      if (key === 'Digit2') this.equip('potion', !this.story.potion)
       if (key === 'KeyE') this.interact()
       if (key === 'KeyQ') this.drink()
       if (key === 'Space') this.cast()
@@ -581,7 +617,9 @@ class Clearing extends Phaser.Scene {
       if (ui('conversation').hidden && !this.menu && this.raptors.some(r => r.chasing)) this.show('pause')
     })
     window.addEventListener('pointerdown', () => audio.unlock())
-    ui('speech').onclick = () => this.nextLine()
+    ui('conversation').onclick = event => {
+      if (event.target !== ui('conversation') || ui('conversation').classList.contains('at-home')) this.nextLine()
+    }
     ui('replay').onclick = () => {
       this.show()
       this.talk(this.story.rescued ? replayMeeting : firstMeeting)
@@ -644,7 +682,8 @@ class Clearing extends Phaser.Scene {
       const flower = flowers.find(f => distance(f, { x, y: y+25 }) < 58 &&
         !(f === duskbell && (this.story.flower === 'picked' || this.story.dose || this.story.rescued)))
       if (area === 'home' && x >= 145 && x < 710 && y >= 145 && y <= 465) {
-        this.interact()
+        if (this.byCounter) this.interact()
+        else this.target = { ...counter, interact: true }
       } else if (area === 'home' && x > 1200 && y < 480) {
         this.target = { x: 1345, y: 556 }
       } else if (area === 'fork' && x >= 123 && x <= 540 && y > 85 && y < 267) {

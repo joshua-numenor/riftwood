@@ -60,7 +60,7 @@ export function clue(story: Passenger) {
   if (story.dose) return 'Longshadow ×1 • Stand between the lamp and the bus step at the Fork.'
   if (!story.met) return story.visit === 'sent'
     ? 'Check the school bus at the Fork, south of home. Look for a pair of eyes and cast nearby.'
-    : 'Visit Mum in the cottage or follow the headlights south to the Fork.'
+    : 'Talk to Mum at the cottage counter or follow the headlights south to the Fork.'
   if (story.flower === 'picked') return 'Bring the duskbell essence home to Mum.'
   if (story.visit !== 'essence') return 'Ask Mum how to stretch your shadow.'
   if (story.flower === 'found') return 'Pick the violet flower whose shadow reached for you.'
@@ -90,7 +90,7 @@ export function greeting(story: Passenger): { visit: Passenger['visit']; lines: 
       ['Gigi', 'Mum, someone’s stuck on the bus. Can you make my shadow longer?'],
     ]
     if (story.flower === 'picked') {
-      lines.push(['Mum', 'Longshadow should do it. And you’ve already caught a duskbell’s essence! Bring it to the counter.'])
+      lines.push(['Mum', 'Longshadow should do it. And you’ve already caught a duskbell’s essence! I can brew it for you now.'])
     } else {
       lines.push(
         ['Mum', 'Longshadow should do it. Will you gather a duskbell for me?'],

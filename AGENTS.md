@@ -28,7 +28,7 @@ This guide applies to the whole repository. The playable screens are **Riftwood 
 
 The Glade has an apothecary in the upper left, a glowing rift in the upper right and one roaming raptor. The rift tells Gigi she needs to learn **Rift Walking** before she can travel through it. The ley lines are scenery for now. Follow the path south to the Fork, a semi-open field with one raptor on each branch. The left and right paths end at the screen edges. Head north to return to the Glade. The starting Glade raptor and the west Fork raptor approach Gigi. Moving near a roaming raptor starts a chase. The cottage door, home and the bus step are safe. A message appears beside the rift when Gigi approaches.
 
-**The Last Passenger** begins in the Glade. Enter the cottage for Mum’s request or go directly to the lit school bus. In combat on either side of the Fork a flash reveals the children and Moth. Cast again at the bus step to see how he travels. The first exchange waits for input while the leaf animation loops. Replay it with Watch the passenger or Pause → Replay meeting. The pause option includes the reunion after the rescue. In the Glade, cast near the violet flowers, pick the one whose shadow follows Gigi and return to Mum. The flower can be picked before meeting Moth. Once both discoveries are made, bring the essence to Mum’s counter for one free dose of Longshadow. Completed greetings are remembered. The bed responds to Gigi’s shadow and Moth can scout there too. Equip Longshadow, line up with the bus step and deliberately use the dose to rescue him. Equip Summon and call Moth by the bus to read the warning, then try other landmarks. Pause shows a hint for the current stage.
+**The Last Passenger** begins in the Glade. Walk to Mum’s counter and interact for her request or go directly to the lit school bus. In combat on either side of the Fork a flash reveals the children and Moth. Cast again at the bus step to see how he travels. The first exchange waits for input while the leaf animation loops. Replay it with Watch the passenger or Pause → Replay meeting. The pause option includes the reunion after the rescue. In the Glade, cast near the violet flowers, pick the one whose shadow follows Gigi and return to Mum. The flower can be picked before meeting Moth. Once both discoveries are made, bring the essence to Mum’s counter for one free dose of Longshadow. Entry, reloading and proximity never start a conversation. Completed greetings are remembered. Each line points to the current speaker. The bed responds to Gigi’s shadow and Moth can scout there too. Equip Longshadow, line up with the bus step and deliberately use the dose to rescue him. Equip Summon and call Moth by the bus to read the warning, then try other landmarks. Pause shows a hint for the current stage.
 
 | Action | Keyboard | Mouse or touch |
 | --- | --- | --- |
@@ -37,12 +37,14 @@ The Glade has an apothecary in the upper left, a glowing rift in the upper right
 | Switch spell or potion | 1 for spells, 2 for potions | Tap the arrow beside a slot when another choice is available |
 | Cast equipped spell | Darkning fires automatically in combat. Space casts manually | Tap the spell. With Darkning equipped, tap a raptor to approach and attack |
 | Drink equipped potion | Q | Tap Healing or Longshadow |
-| Home and potions | E at the door, then E inside to approach Mum | Tap the cottage, then Mum at her counter |
+| Home and potions | E at the door, then E near Mum at the counter | Tap the cottage, then Mum at her counter |
 | Investigate, pick, brew, use Longshadow | E at the prompt | Tap a landmark or the prompt. Tapping the step lines Gigi up without drinking |
 | Advance dialogue | E, Enter or Space | Tap the dialogue |
 | Try the rift | Walk up to the rift or press E there | Tap the rift |
 | Skills | K | Tap the book in the action bar |
 | Pause | Esc or P | Tap the pause icon |
+| Sound | M | Tap the speaker |
+| Navigate menus | Arrows or Tab to move, Enter or Space to choose, Esc to go back | Tap a choice |
 
 These are the current tuning choices, open to iteration.
 
@@ -58,7 +60,7 @@ These are the current tuning choices, open to iteration.
 - `src/passenger.ts` defines the mission state, landmark positions, alignment test, hints and dialogue. `src/shadows.ts` draws the True World glimpses and advances the shadow animations on the scene clock. `public/moth.svg` is Moth’s sprite and spell icon.
 - `src/skills.ts` defines skill effects, practice costs and progress derived from saved use counts.
 - `src/field.ts` defines walkable boundaries, the door and spell reach. Positions use the characters’ feet on a 1672 × 941 background. If the map changes, check both the boundary coordinates and the pointer hit areas in `src/main.ts`.
-- `index.html` and `src/style.css` provide the HUD, menus and responsive controls over the Phaser canvas. Keep keyboard, pointer and touch interactions working together.
+- `index.html` and `src/style.css` provide the HUD, menus and responsive controls over the Phaser canvas. Every action and menu must work from the keyboard alone. Keep pointer and touch working too. Show the quick-switch keys beside unlocked selectors and preserve held movement when changing equipment.
 - `public/riftwood.png`, `public/home.png` and `public/fork.png` are the backgrounds. `public/actors.png` supplies the sprites and Gigi’s HUD portrait. `public/bolt.svg` is the spell icon. Keep the pixel-art style, dark pigtails, red ribbons, purple cloak and readable combat silhouettes.
 - `src/audio.ts` synthesizes effects with Web Audio. `README.md` provides player and hosting instructions.
 

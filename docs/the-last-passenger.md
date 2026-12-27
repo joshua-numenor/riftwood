@@ -26,7 +26,7 @@ The player has seen where the bolt came from and what the kill paid. They can fi
 
 ![Mum greets Gigi at home beside the apothecary counter](stills/welcome.jpg)
 
-On the first visit a box opens beside Mum. The player advances each line.
+Gigi can go straight to her room or leave without a word. Walk up to the counter and press **E**, or tap Mum to approach and talk. The speech bubble moves beside whoever is speaking. The player advances each line.
 
 > **Mum** — Welcome home, love. Can you see the lights through that window?
 >
@@ -34,7 +34,7 @@ On the first visit a box opens beside Mum. The player advances each line.
 >
 > **Mum** — They went out the year I was your age. Will you go south to the Fork and see if anyone’s still aboard?
 
-**Pause now says** *Check the school bus at the Fork, south of home. Look for a pair of eyes and cast nearby.* Going straight back out is fine. Talking to Mum at the bench also offers **Brew Healing · 10 gold**. One raptor pays for one bottle. Spending every coin is safe.
+**Pause now says** *Check the school bus at the Fork, south of home. Look for a pair of eyes and cast nearby.* The counter menu opens after the conversation and offers **Brew Healing · 10 gold**. One raptor pays for one bottle. Spending every coin is safe.
 
 ## 3 · Did you see that?
 
@@ -70,7 +70,7 @@ He stops at the bright step. A leaf drifts by. He rides its shadow, then scrambl
 
 ## 5 · Bring me the part that moves
 
-**Back at the bench.** Mum sets out an empty bottle.
+**Back at the bench.** Talk to Mum about the passenger.
 
 > **Gigi** — Mum, someone’s stuck on the bus. Can you make my shadow longer?
 >
@@ -134,7 +134,7 @@ Close the conversation. **Learned Summon** appears with the moth icon in the ski
 
 The rescue is complete. The bus has given us a bigger question. **Who knew enough to write that warning?** Leave room for the possibility that Gigi saw another day entirely. The True World can show her things hidden, past or still to come.
 
-**Back home, if the player visits.** Mum sets out a third cup.
+**Back home, if the player visits.** Mum has set out a third cup. Speak to her at the counter to tell her about the rescue.
 
 > **Gigi** — There was one passenger left.
 >
@@ -178,7 +178,7 @@ Moth is someone’s ghost. He can tell us what he sees. He can’t tell us who h
 
 ## Controls and playtest
 
-With **Darkning** equipped, Gigi fires automatically at a raptor in range. **Space** or a tap still casts freely for investigation. Keep a raptor tap for choosing a target. Only hits earn practice. With **Summon** equipped, Gigi calls Moth on request. **1** cycles spells, **2** cycles potions, **Q** drinks. Keep the touch selectors and one visible slot of each kind. Switching never spends a dose.
+With **Darkning** equipped, Gigi fires automatically at a raptor in range. **Space** or a tap still casts freely for investigation. Keep a raptor tap for choosing a target. Only hits earn practice. With **Summon** equipped, Gigi calls Moth on request. **1** cycles spells, **2** cycles potions, **Q** drinks. Keep the touch selectors and one visible slot of each kind. Switching never spends a dose or interrupts movement. The player can complete every step by keyboard. Menus take arrows or Tab, Enter or Space to choose, and Esc to go back.
 
 **Repeatable clues.** Casts reveal the True World even when they miss. Refresh a glimpse on repeated casts. Let a discovery take priority over “Move closer to the raptor.” A shadow that holds on can carry something home.
 
